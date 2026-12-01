@@ -39,7 +39,7 @@ jobs:
       - name: Build and push backend image
         uses: docker/build-push-action@v6
         with:
-          context: ./backend
+          context: ./task-tracker/backend
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ steps.vars.outputs.owner }}/task-tracker-backend:latest
@@ -49,7 +49,7 @@ jobs:
       - name: Build and push frontend image
         uses: docker/build-push-action@v6
         with:
-          context: ./frontend
+          context: ./task-tracker/frontend
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ steps.vars.outputs.owner }}/task-tracker-frontend:latest
@@ -73,8 +73,9 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
-          source: docker-compose.prod.yml
+          source: task-tracker/docker-compose.prod.yml
           target: task-tracker
+          strip_components: 1
 
       - name: Pull new images and restart containers on EC2
         uses: appleboy/ssh-action@v1.0.3
