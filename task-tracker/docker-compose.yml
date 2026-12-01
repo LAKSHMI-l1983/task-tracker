@@ -1,0 +1,21 @@
+# Runs both containers together for local testing:
+#   docker compose up --build
+# Frontend: http://localhost        Backend: http://localhost:5000/api/health
+services:
+  backend:
+    build: ./backend
+    container_name: task-tracker-backend
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: task-tracker-frontend
+    ports:
+      - "80:80"
+    environment:
+      - BACKEND_URL=http://backend:5000
+    depends_on:
+      - backend
+    restart: unless-stopped
